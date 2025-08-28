@@ -1,0 +1,26 @@
+[Unit]
+Description=TikTok API Connector for AI Mesh
+After=network.target
+
+[Service]
+Type=exec
+User=ubuntu
+Group=ubuntu
+ExecStart=/bin/bash -c 'cd /home/ubuntu/tiktok-api && /usr/bin/poetry run uvicorn src.tiktok_api_connector.app:app --host 0.0.0.0 --port 8088'
+Restart=always
+RestartSec=10
+
+# Environment
+Environment=PYTHONPATH=/home/ubuntu/tiktok-api
+EnvironmentFile=/home/ubuntu/tiktok-api/.env
+
+# Security - Reduced restrictions for debugging
+NoNewPrivileges=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tiktok-api
+
+[Install]
+WantedBy=multi-user.target
